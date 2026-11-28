@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Spanische Hofreitschule Wien (1562–2026) — Von der höfischen Reitkunst zur Governance-Krise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Palette: Salbeigrün, Hellgrau & warmes Gold (Charter-basiert) */
+      --background: #f1f2ef;               /* klassisches Hellgrau */
+      --surface-container-low: #fafbf9;    /* helles Elfenbein-Grau für Karten & Blätter */
+      --surface-container: #e3e8e4;        /* sanftes Salbeigrau für Bänder & Tags */
+      --surface-container-high: #d6ded8;   /* tieferes Salbeigrau für Hover & Tabellenköpfe */
+
+      /* Ink */
+      --on-surface: #1b221e;               /* tiefes Anthrazit-Grün */
+      --on-surface-variant: #4c5650;       /* Steingrau für Bildunterschriften & Metadaten */
+
+      /* Rules & Gold accents */
+      --outline: #b69252;                  /* warmes Gold: Linien & Rahmen (nur Regelwerk, kein Text auf Hellgrau) */
+      --outline-variant: #d2d7d2;          /* feine hellgraue Trennlinien */
+
+      /* Accents */
+      --primary: #2d4438;                  /* tiefes Salbeigrün: Titelband, Primäraktionen */
+      --on-primary: #f7f7f4;               /* Elfenbeinweiß auf Salbeigrün */
+      --primary-container: #dce4de;        /* zartes Salbeigrün für aktive Zustände */
+      --on-primary-container: #1b2c23;
+      --secondary: #486757;                /* Salbeigrün für Akzenttext & Tags auf hellem Grund */
+      --tertiary: #7b5d27;                 /* dunkles warmes Gold: WCAG-AA-lesbar auf Hellgrau & Elfenbein */
+      --error: #932f2f;                    /* gedecktes Karmin für Defizite & Kritik */
+      --on-error: #fafbf9;
+
+      /* Tinted surfaces (alle Farbtöne benannt in :root) */
+      --gold-tint: #f5efe3;
+      --sage-tint: #e8eeea;
+      --error-tint: #f8ecec;
+      --title-gold: #dfc084;
+      --title-lede: #dce3de;
+      --title-divider: #4b6557;
+      --chart-grid: #dfe4df;
+
+      /* Data series */
+      --data-1: #2d4438;                   /* Salbeigrün */
+      --data-2: #8a692d;                   /* warmes Gold */
+      --data-3: #932f2f;                   /* Karmin (Defizit / Kritik) */
+      --data-4: #5f7067;                   /* Steingrau */
+      --data-context: #c1c8c2;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --gold-rule: 2px solid var(--outline);
+      --gold-rule-thin: 1px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #2d5e49;
+      --warning: #8a6420;
+      --focus: #2d4438;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--title-gold);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment 1 & 2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .title-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .title-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--title-divider);
+      margin-bottom: var(--space-lg);
+    }
+
+    .label-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--title-gold);
+    }
+
+    .crest-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--title-lede);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.012em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-primary);
+      max-width: 24ch;
+    }
+
+    .title-band h1 em {
+      font-style: italic;
+      color: var(--title-gold);
+    }
+
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--title-lede);
+      max-width: 66ch;
+      margin: 0 0 var(--space-xl);
+    }
+
+    /* Epoch Overview Bar inside Title Band */
+    .epoch-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: 1px solid var(--title-divider);
+      padding-top: var(--space-md);
+    }
+
+    .epoch-pill {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      text-decoration: none;
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .epoch-pill:hover {
+      background-color: var(--title-divider);
+    }
+
+    .epoch-pill .epoch-years {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--title-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .epoch-pill .epoch-name {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* In-flow Chapter Navigation */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: var(--gold-rule);
+      border-bottom: var(--hairline);
+    }
+
+    .chapter-nav-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-right: var(--space-sm);
+    }
+
+    .chapter-nav a {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-nav a:hover {
+      border-bottom-color: var(--outline);
+      color: var(--tertiary);
+    }
+
+    /* Statement Figure Row (Charter Treatment 3 & 4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--gold-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-delta {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      line-height: 1.4;
+    }
+
+    .figure-delta.is-error {
+      color: var(--error);
+    }
+
+    .figure-delta.is-sage {
+      color: var(--secondary);
+    }
+
+    /* Section Headings (Charter Treatment 5) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--gold-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .section-head-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Cards & Panels */
+    .panel-leaf {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-sage {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-alert {
+      background: var(--error-tint);
+      border-left: 3px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-gold {
+      background: var(--gold-tint);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .card-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Tags (squared stamps per Charter) */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag-stamp {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      background: transparent;
+      line-height: 1.4;
+    }
+
+    .tag-stamp.sage {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .tag-stamp.error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Interactive Controls & Filter Buttons */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Timeline Section */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--hairline);
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: none;
+      border-bottom: var(--hairline);
+      border-left: 3px solid transparent;
+      padding: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), border-left-color var(--dur-micro) var(--ease-out);
+    }
+
+    .timeline-item:hover {
+      background: var(--surface-container);
+    }
+
+    .timeline-item.is-selected {
+      background: var(--primary-container);
+      border-left-color: var(--outline);
+    }
+
+    .timeline-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .timeline-detail-card {
+      background: var(--surface-container-low);
+      border-top: var(--gold-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .timeline-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .timeline-detail-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    /* Blockquotes */
+    .quote-block {
+      margin: 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--gold-tint);
+      border-left: 3px solid var(--outline);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .quote-block.alert-quote {
+      background: var(--error-tint);
+      border-left-color: var(--error);
+    }
+
+    .quote-attrib {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chart Container (explicit min-height per defensive_js) */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      height: 360px;
+    }
+
+    /* Comparator Tabs */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .compare-col-classic {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .compare-col-modern {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .compare-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .compare-list li {
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.94rem;
+    }
+
+    /* Tables (Charter style: no vertical lines, tabular-nums, gold rule above totals) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--gold-rule-thin);
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tbody tr:hover {
+      background: var(--sage-tint);
+    }
+
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Author Triads (Strigl & Bubenheimer-Erhart) */
+    .author-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .triad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .triad-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Progressive Disclosure Details */
+    details.inline-note {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.inline-note summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    details.inline-note summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.inline-note[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Bibliography Controls */
+    .bib-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--gold-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .field-select {
+      padding-right: 2rem;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--gold-rule);
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 960px) {
+      .epoch-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-shell { grid-template-columns: minmax(0, 1fr); }
+      .split-layout, .split-layout-even, .compare-grid, .triad-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bib-controls { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .epoch-strip { grid-template-columns: minmax(0, 1fr); }
+      .timeline-item { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-inner">
+      <div class="title-kicker-row">
+        <span class="label-kicker">Historisch-institutionelle Dokumentation · Wien &amp; Piber · 1562–2026</span>
+        <span class="crest-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 20h16M6 20V8l6-4 6 4v12M9 20v-7h6v7M12 4v3"/>
+          </svg>
+          <span>464 Jahre Wiener Reittradition</span>
+        </span>
+      </div>
+
+      <h1>Die <em>Spanische Hofreitschule</em> zwischen höfischer Kunst und Ökonomisierung</h1>
+      <p class="lede">
+        Eine quellengestützte Chronik von der Gründung des Wiener „Thumblplatzes“ (1562/1565) und den Directiven (1898) über die Ausgliederung 2001 und die Krise der Ära Gürtler („Kasse statt Klassik“) bis zu den jüngsten Führungswechseln zwischen Sonja Klima, Alfred Hudler und Alexandra Kaszay am 1. April 2026.
+      </p>
+
+      <div class="epoch-strip" aria-label="Übersicht der fünf historischen Epochen">
+        <a class="epoch-pill" href="#epoche-1-2">
+          <span class="epoch-years">1562–1898</span>
+          <span class="epoch-name">Höfische Gründung &amp; Directiven</span>
+        </a>
+        <a class="epoch-pill" href="#epoche-1-2">
+          <span class="epoch-years">1918–1992</span>
+          <span class="epoch-name">Republik, Rettung &amp; frühe Warnung</span>
+        </a>
+        <a class="epoch-pill" href="#epoche-3-4">
+          <span class="epoch-years">2001–2007</span>
+          <span class="epoch-name">Ausgliederung &amp; Pohl / Aigner</span>
+        </a>
+        <a class="epoch-pill" href="#epoche-3-4">
+          <span class="epoch-years">2007–2019</span>
+          <span class="epoch-name">Ära Gürtler: „Kasse statt Klassik“</span>
+        </a>
+        <a class="epoch-pill" href="#epoche-5">
+          <span class="epoch-years">2019–2026</span>
+          <span class="epoch-name">Governance-Krise bis Kaszay</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <nav class="chapter-nav" aria-label="Kapitelnavigation">
+      <span class="chapter-nav-label">Kapitel</span>
+      <a href="#zeitstrahl">Interaktiver Zeitstrahl</a>
+      <a href="#epoche-1-2">1562–1992: Tradition &amp; Krisen</a>
+      <a href="#epoche-3-4">2001–2019: Ausgliederung &amp; Gürtler</a>
+      <a href="#stimmen">Strigl &amp; Bubenheimer-Erhart</a>
+      <a href="#epoche-5">2019–2026: Führungswechsel</a>
+      <a href="#quellen">Quellenverzeichnis</a>
+    </nav>
+
+    <!-- KPI Statement Row -->
+    <section class="kpi-grid" aria-label="Zentrale Kennzahlen im Überblick">
+      <article class="figure-card">
+        <span class="figure-label">Erste Erwähnung</span>
+        <div class="figure-value">1565</div>
+        <div class="figure-delta is-sage">20. Sept. 1565 „Thumblplatz“ (100 Gulden) an der Hofburg</div>
+      </article>
+      <article class="figure-card">
+        <span class="figure-label">Vorführungen pro Jahr</span>
+        <div class="figure-value">45 → 75</div>
+        <div class="figure-delta is-error">Unter Gürtler teils 2/Tag bei nur noch 13 Bereitern</div>
+      </article>
+      <article class="figure-card">
+        <span class="figure-label">Kumuliertes Defizit vs. Imagewert</span>
+        <div class="figure-value">−24 Mio. €</div>
+        <div class="figure-delta">vs. 120 Mio. € kolportierter Imagewert (Existenzgefahr 2014)</div>
+      </article>
+      <article class="figure-card">
+        <span class="figure-label">Führungswechsel seit 2001</span>
+        <div class="figure-value">7 Leitungen</div>
+        <div class="figure-delta is-sage">Pohl · Aigner · Gürtler · Klima · Hudler · Patek · Kaszay (2026)</div>
+      </article>
+    </section>
+
+    <!-- SECTION 1: INTERAKTIVER ZEITSTRAHL -->
+    <section id="zeitstrahl" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Chronologische Navigation</span>
+          <h2>464 Jahre im Spannungsfeld von Reitkunst, Politik und Kommerz</h2>
+        </div>
+        <span class="section-meta" id="timeline-count">22 dokumentierte Meilensteine</span>
+      </div>
+
+      <p class="prose">
+        Wählen Sie ein Themenfeld oder einen Meilenstein im Zeitstrahl, um die historischen Zäsuren, Kennzahlen und Quellenbelege der jeweiligen Phase im Detail zu erkunden.
+      </p>
+
+      <div class="control-bar" role="group" aria-label="Zeitstrahl nach Themenbereich filtern">
+        <button type="button" class="btn btn-secondary is-active" data-filter="alle" onclick="filterTimeline('alle', this)">Alle Meilensteine</button>
+        <button type="button" class="btn btn-secondary" data-filter="klassik" onclick="filterTimeline('klassik', this)">Reitkunst &amp; Zucht</button>
+        <button type="button" class="btn btn-secondary" data-filter="oekonomie" onclick="filterTimeline('oekonomie', this)">Ausgliederung &amp; Ökonomie</button>
+        <button type="button" class="btn btn-secondary" data-filter="tierschutz" onclick="filterTimeline('tierschutz', this)">Rollkur &amp; Tierschutz</button>
+        <button type="button" class="btn btn-secondary" data-filter="governance" onclick="filterTimeline('governance', this)">Governance &amp; Führung</button>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="timeline-list" id="timeline-list" role="listbox" aria-label="Historische Meilensteine"></div>
+        <article class="timeline-detail-card" id="timeline-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EPOCHE I & II (1562-1992) -->
+    <section id="epoche-1-2" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Epoche I &amp; II · 1562–1992</span>
+          <h2>Vom kaiserlichen Kosmos über zwei Weltkriege zur frühen Kommerz-Warnung</h2>
+        </div>
+        <span class="section-meta">350 Jahre Kontinuität und Schutz</span>
+      </div>
+
+      <div class="split-layout-even">
+        <article class="panel-leaf">
+          <span class="card-subtitle">1562–1898 · Höfische Gründung &amp; barocke Blüte</span>
+          <h3 class="card-title">Einheit von spanischem Blut, Architektur und mündlicher Lehre</h3>
+          <p class="prose">
+            Bereits unter Kaiser Ferdinand I. und seinem Sohn Maximilian II. prägten spanische Pferde und Reiter (u. a. Pedro de Rada, Luis Acarto) die habsburgische Hofkultur; ab <strong>1562/1565</strong> wurde die Stallburg umgebaut. Am <strong>20. September 1565</strong> dokumentiert eine Zahlung von 100 Gulden „zur Aufrichtung des Thumblplatz im Garten in der Burg alhie“ das offizielle Gründungsjahr der Spanischen Hofreitschule (korrigiert durch Lorenz Mikoletzky 1985 statt des früheren Datums 1572).
+          </p>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            <strong>1580</strong> gründete Erzherzog Karl II. das Hofgestüt <strong>Lipizza</strong> im Karst. Zwischen <strong>1729 und 1735</strong> entstand unter Kaiser Karl VI. die barocke <strong>Winterreitschule</strong> nach Plänen von Joseph Emanuel Fischer von Erlach. <strong>1898</strong> kodifizierten Franz von Holbein und Oberbereiter Johann Meixner die jahrhundertealte mündliche Überlieferung erstmals schriftlich in den <em>„Directiven“</em>.
+          </p>
+        </article>
+
+        <article class="panel-leaf">
+          <span class="card-subtitle">1918–1992 · Krisen des 20. Jahrhunderts</span>
+          <h3 class="card-title">Rettung in der Republik, Evakuierung 1945 und Mahnung zur Maßhaltung</h3>
+          <p class="prose">
+            Nach dem Zusammenbruch der Monarchie <strong>1918</strong> ging Lipizza an Italien; das Bundesgestüt <strong>Piber</strong> sicherte das Zuchtmaterial. Die drohende Liquidierung und Schlachtung der Hengste wurde durch öffentliche Vorführungen abgewendet — getragen von Graf Rudolf van der Straten, dem letzten Hofoberbereiter Mauritius Herold und Bereitern wie Herold, Zrust, Polák und Lindenbauer.
+          </p>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            <strong>1938</strong> folgte die Umbenennung in „Spanische Reitschule“ und 1939 die Eingliederung in die Wehrmacht. Oberst <strong>Alois Podhajsky</strong> rettete <strong>1945</strong> die Lipizzaner durch die Evakuierung aus Hostau (Böhmen) mit Hilfe von US-Truppen. Ab 1964 mahnte Schulleiter <strong>Oberst Hans Handler</strong> (bis 1974), die Schule dürfe nicht zum reinen Tourismusbetrieb verkommen; sein Nachfolger <strong>Dr. Jaromir Oulehla</strong> (Direktion bis 1992) blieb auch im Ruhestand ein entschiedener Mahner gegen Zucht-Kommerzialisierung und Überlastung.
+          </p>
+        </article>
+      </div>
+
+      <div class="split-layout-even">
+        <blockquote class="quote-block">
+          „Eine Grenze sei zu ziehen, wo das Niveau durch Überanstrengung von Mensch und Tier zu leiden beginne.“
+          <span class="quote-attrib">Oberst Hans Handler, Leiter der Spanischen Hofreitschule 1964–1974 (zitiert bei Ulrike Thiel, Cavallo 2014)</span>
+        </blockquote>
+        <blockquote class="quote-block">
+          „Nach einer 430jährigen Geschichte kann man prophezeien, dass die Vorstellung von der Zucht als einer Goldgrube scheitern muss.“
+          <span class="quote-attrib">Dr. Jaromir Oulehla, ehemaliger Direktor der Spanischen Hofreitschule (2004; später Mitunterzeichner des Offenen Briefs 2010)</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EPOCHE III & IV (2001-2019) -->
+    <section id="epoche-3-4" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Epoche III &amp; IV · 2001–2019</span>
+          <h2>Ausgliederung 2001 und das System „Kasse statt Klassik“ unter Elisabeth Gürtler</h2>
+        </div>
+        <span class="section-meta">BGBl. I Nr. 115/2000 · 2007–2019</span>
+      </div>
+
+      <p class="prose">
+        Mit dem <strong>1. Jänner 2001</strong> wurden die Spanische Hofreitschule und das Gestüt Piber im Zuge der Privatisierungspolitik unter Bundeskanzler Wolfgang Schüssel durch das <em>Spanische Hofreitschule-Gesetz</em> (<strong>BGBl. I Nr. 115/2000</strong>) aus der Bundesverwaltung ausgegliedert und in eine zu 100 % im Bundeseigentum stehende Gesellschaft öffentlichen Rechts überführt. Gesetzlicher Auftrag blieb ausdrücklich der dauerhafte Erhalt der Lipizzanerzucht und der Hohen Schule — doch das strukturell defizitäre Gestüt Piber (schon unter Kaiser Joseph II. kein Gewinnbetrieb) zwang die neuen Geschäftsführer <strong>Dr. Werner Pohl</strong> (2001–2005: Aufstockung in Piber von 64 auf 71 Mutterstuten, Ziel 80–85, Verkaufsausbildung) und <strong>Armin Aigner</strong> (2005–2007: Verlegung der Hengst-Sommerferien von der günstigen Wiener Hermesvilla ins niederösterreichische <strong>Heldenberg</strong>) auf einen betriebswirtschaftlichen Expansionskurs.
+      </p>
+
+      <!-- Interactive Chart + Commentary -->
+      <div class="split-layout">
+        <div class="panel-leaf">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="card-subtitle">Datenanalyse · 2001–2015</span>
+              <h3 class="card-title" id="chart-title" style="margin-bottom: 0;">Auslastungsdruck: Mehr Vorführungen bei schrumpfendem Fachpersonal</h3>
+            </div>
+            <div class="control-bar" role="group" aria-label="Diagramm-Ansicht wechseln">
+              <button type="button" class="btn btn-secondary is-active" id="btn-chart-load" onclick="switchChartMode('load')">Auftritte &amp; Personal</button>
+              <button type="button" class="btn btn-secondary" id="btn-chart-finance" onclick="switchChartMode('finance')">Defizit vs. Imagewert</button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="srs-chart" aria-label="Diagramm zur wirtschaftlichen und personellen Entwicklung der Spanischen Hofreitschule"></canvas>
+          </div>
+          <p class="prose" id="chart-caption" style="font-size: 0.86rem; color: var(--on-surface-variant); margin-top: var(--space-md);">
+            Quellen: Daniela Strigl (Die Welt 2015 / Falter 2011), Dr. Ulrike Thiel (Cavallo 2014), Masterarbeit Marion Lagger (2011), Rechnungshof (2008/2020).
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <article class="panel-gold">
+            <span class="card-subtitle">Ab 1. Dezember 2007 · Ära Gürtler &amp; Klissenbauer</span>
+            <h3 class="card-title">„Die Touristen würden den Unterschied eh nicht merken“</h3>
+            <p class="prose" style="font-size: 0.94rem;">
+              Unter Geschäftsführerin <strong>Elisabeth Gürtler</strong> (Hotel Sacher, Opernball; gemeinsam mit Erwin Klissenbauer) stieg die Zahl öffentlicher Vorführungen von rund <strong>45 auf 75 pro Jahr</strong> (von zweimal pro Woche auf bis zu zweimal pro Tag), ergänzt durch Tourneen, eine geplante zweite Tournee-Equipe und Events wie „Morgenarbeit mit Musik“ oder Fohlen auf Rollrasen in der Stallburg.
+            </p>
+            <p class="prose" style="font-size: 0.94rem; margin-top: var(--space-sm);">
+              Während sich die Zahl der Schulhengste nahezu verdoppelte, sank die Zahl erfahrener Kräfte auf <strong>13 Bereiter</strong>; zeitweise wurden <strong>2 von 4 Oberbereitern</strong> außer Dienst gestellt bzw. suspendiert (darunter Oberbereiter <strong>Klaus Krzisch</strong>), was 2010 einen Offenen Brief an Minister Niki Berlakovich (mitunterzeichnet von Ex-Direktor Jaromir Oulehla) auslöste. In Heldenberg und der Winterreitschule rückten zudem Fragen nach verkürzten Erholungszeiten und der Umstellung auf einen <strong>Kunststoffboden</strong> in der Reitbahn statt Naturboden in den Fokus der Kritik.
+            </p>
+          </article>
+
+          <blockquote class="quote-block alert-quote">
+            Dressur auf Stufe M genüge allemal, „die Touristen würden den Unterschied eh nicht merken.“
+            <span class="quote-attrib">Elisabeth Gürtler (zitiert im Bericht von Dr. Ulrike Thiel, 2015 — von Kritikern als Verstoß gegen den Geist des Hofreitschule-Gesetzes gewertet)</span>
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison: Klassische Lehre vs. Rollkur / Modernes Sportmodell -->
+      <div class="panel-leaf">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="card-subtitle">Pferdeausbildung &amp; Tierschutz · 2008–2015</span>
+            <h3 class="card-title" style="margin-bottom: 0;">Die Rollkur-Kontroverse: Klassische „Directiven“ im Vergleich zur Sportdressur-Praxis</h3>
+          </div>
+          <span class="tag-stamp error">Belege Dr. Ulrike Thiel (2008–2014) &amp; Prof. Christine Aurich</span>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col-classic">
+            <span class="tag-stamp sage">Klassischer Anspruch (Directiven 1898)</span>
+            <ul class="compare-list">
+              <li><strong>Kopf-Hals-Haltung:</strong> Genick als höchster Punkt, Nase vor der Senkrechten, Vertrauen an die ruhige Hand des Bereiters.</li>
+              <li><strong>Biomechanik:</strong> Echte Versammlung aus Losgelassenheit und Hankenbeugung, frei getragener Rücken, langjährig aufgebaute Oberlinie.</li>
+              <li><strong>Ausbildungszeit &amp; Boden:</strong> Geduldiger Aufbau ohne Zeitdruck; traditionell gepflegte Naturböden und ausgedehnte Sommerferien (früher Hermesvilla).</li>
+              <li><strong>Weitergabe:</strong> Mündliche Tradition von vier erfahrenen Oberbereitern an Eleven und Bereiter-Anwärter.</li>
+            </ul>
+          </div>
+
+          <div class="compare-col-modern">
+            <span class="tag-stamp error">Dokumentierte Praxis (2008–2015)</span>
+            <ul class="compare-list">
+              <li><strong>Hyperflexion / Rollkur:</strong> Fotoserie von Dr. Ulrike Thiel ab Mai 2008 in der Morgenarbeit zeigt stark aufgerollte Hälse („zur Brust gezogen“). Vetmeduni-Professorin <strong>Christine Aurich</strong> bestätigte das klassische Rollkur-Bild ohne Zweifel.</li>
+              <li><strong>Körperliche Folgen:</strong> Mangelhafte Oberlinie, Hüft- und Rückenblockaden, enge Ausbinder bei Schulsprüngen an der Hand (2013), verspannte Muskulatur bis zur „blauen Zunge“ (Foto Kirsch 2011).</li>
+              <li><strong>Reaktion der Leitung:</strong> Gürtler dementierte („wenn ein Bereiter das täte, würde er entlassen“) oder sprach von „Schnappschüssen“ und „Dehnübungen“ (Dobritzberger), obwohl die Fotos seit 2008 über <strong>Georg Wahl</strong> und <strong>Christine Stückelberger</strong> vorlagen.</li>
+              <li><strong>Signal nach außen:</strong> Im Mai 2014 löste die Ankündigung der Rollkur-Ikone <strong>Anky van Grunsven</strong> als Gastgeberin zweier Galashows in Amsterdam internationale Proteste aus (<em>Cavallo</em>-Titel: „Kasse statt Klassik“, Nov. 2014).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menschliche & tierische Eskalation 2011 & 2015 -->
+      <div class="panel-alert">
+        <span class="card-subtitle">Zuspitzung 2011 &amp; Jubiläumsjahr 2015</span>
+        <h3 class="card-title">Suizid im Dienstzimmer (2011), Tod des Hengstes Pluto Dispinta und Tiefstand in Piber (2015)</h3>
+        <p class="prose">
+          Die innere Überlastung blieb nicht auf sportfachliche Debatten beschränkt. Am <strong>19. September 2011</strong> nahm sich ein altgedienter, hochangesehener Bereiter in seinem Dienstzimmer in der Hofburg das Leben. Im <strong>Jubiläumsjahr 2015</strong> (450 Jahre seit 1565; im Dezember 2015 zugleich Aufnahme in die repräsentative UNESCO-Liste des immateriellen Kulturerbes) folgte ein öffentlicher Tiefpunkt: In Piber wurden nur noch <strong>31 Fohlen</strong> geboren, und im Oktober 2015 musste der fünfjährige Schulhengst <strong>Pluto Dispinta</strong> nach Komplikationen infolge einer verzögerten Zahnbehandlung eingeschläfert werden — von der Pressestelle der Hofreitschule als „bedauerlich“ und zugleich als „natürliche Selektion“ kommentiert.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STIMMEN DER KRITIK (STRIGL & BUBENHEIMER-ERHART) -->
+    <section id="stimmen" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Kritische Zeitgeschichte &amp; Publizistik</span>
+          <h2>Analysen von Daniela Strigl (2004–2015) und Friederike Bubenheimer-Erhart (2022–2026)</h2>
+        </div>
+        <span class="section-meta">6 zentrale Publikationen im Dossier</span>
+      </div>
+
+      <p class="prose">
+        Zwei österreichische Autorinnen und Kulturkritikerinnen begleiteten den Wandel der Spanischen Hofreitschule über mehr als zwei Jahrzehnte mit präzisen Strukturanalysen: die Literaturwissenschaftlerin <strong>Dr. Daniela Strigl</strong> in ihrer publizistischen Trilogie (2004, 2011, 2015) und die Historikerin und Pferdeexpertin <strong>Dr. Friederike Bubenheimer-Erhart</strong> in ihren Kommentaren (2022, 2024, 2026).
+      </p>
+
+      <div class="author-switch-bar" role="group" aria-label="Autorin im Analyse-Dossier auswählen">
+        <button type="button" class="btn btn-secondary is-active" id="btn-author-both" onclick="setAuthorView('both')">Beide Dossiers vollständig</button>
+        <button type="button" class="btn btn-secondary" id="btn-author-strigl" onclick="setAuthorView('strigl')">Nur Daniela Strigl (2004 · 2011 · 2015)</button>
+        <button type="button" class="btn btn-secondary" id="btn-author-bubenheimer" onclick="setAuthorView('bubenheimer')">Nur Friederike Bubenheimer-Erhart (2022 · 2024 · 2026)</button>
+      </div>
+
+      <!-- Daniela Strigl Triad -->
+      <div id="dossier-strigl" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: var(--hairline); padding-bottom: var(--space-xs);">
+          <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.4rem; margin: 0;">Daniela Strigls Trilogie zur Ökonomisierung (2004–2015)</h3>
+          <span class="label-kicker" style="color: var(--tertiary);">Edition Gutenberg · Falter · Die Welt</span>
+        </div>
+
+        <div class="triad-grid">
+          <article class="triad-card">
+            <span class="tag-stamp">2004 · Edition Gutenberg / Freundeskreis SRS</span>
+            <h4 class="card-title">„424 Jahre Lipizzaner – Die Hohe Schule der Zucht und die Zucht der Hohen Schule“</h4>
+            <p class="prose" style="font-size: 0.92rem;">
+              Strigl analysiert die Zäsur der Ausgliederung vom 1. Jänner 2001 und die Rückbenennung von „Spanische Reitschule“ in „Spanische Hofreitschule“ als bewusstes Marketing-Kalkül für den internationalen Tourismus — das Imperiale als verkäufliche Marke. Sie arbeitet das Grunddilemma heraus: Ein traditionsreiches Gestüt wie Piber lässt sich nicht als Renditeobjekt betreiben, worauf schon Joseph II. gestoßen war.
+            </p>
+            <blockquote class="quote-block" style="margin-top: auto;">
+              „Klingender Name, klingende Münze.“
+              <span class="quote-attrib">Daniela Strigl zum Motto der Rückbenennung nach 2001</span>
+            </blockquote>
+          </article>
+
+          <article class="triad-card">
+            <span class="tag-stamp error">18.10.2011 · Falter 42/2011</span>
+            <h4 class="card-title">„Weiße Pferde, dunkle Zeiten“</h4>
+            <p class="prose" style="font-size: 0.92rem;">
+              Zehn Jahre nach Wolfgang Schüssels Ausgliederung zieht Strigl eine vernichtende Zwischenbilanz über „lahmende Lipizzaner“ und „verzweifelte Bereiter“. Sie verweist auf den Rechnungshof (2008) und Marion Laggers Masterarbeit (2011), die ein kumuliertes Defizit von <strong>24 Mio. €</strong> belegt. Den Suizid des langjährigen Bereiters am 19. September 2011 in seinem Büro verortet sie im Klima des verschärften Arbeitsdrucks und beschreibt die Spaltung zwischen dem kritischen „Freundeskreis“ und Gürtlers loyalen „Freunden“.
+            </p>
+            <blockquote class="quote-block alert-quote" style="margin-top: auto;">
+              „Dass sein Tod nichts mit dem Betriebsklima in der ‚Spanischen‘ zu tun habe, ließ sich kaum noch behaupten.“
+              <span class="quote-attrib">Daniela Strigl, Falter 42/2011 (engl. Übersetzung im Quellenbestand)</span>
+            </blockquote>
+          </article>
+
+          <article class="triad-card">
+            <span class="tag-stamp error">09.07.2015 · Die Welt / Welt am Sonntag</span>
+            <h4 class="card-title">„Die Krise der Pferde“</h4>
+            <p class="prose" style="font-size: 0.92rem;">
+              Im Jubiläumsjahr 2015 diagnostiziert Strigl die Transformation der Hofreitschule zu „touristischen Melkkühen“ an der „Kommerz-Kandare“ (Rollrasen-Fohlen, Morgenarbeit mit Musik, 75 statt 45 Vorführungen, verkürzte Ferien, nur 13 Bereiter, 31 Fohlen in Piber). Sie protokolliert den Tod von <em>Pluto Dispinta</em> und die Entfremdung von Kunst und Markt unter Elisabeth Gürtler („auf der einen Seite Hohepriesterin, auf der anderen eiserne Lady“).
+            </p>
+            <blockquote class="quote-block alert-quote" style="margin-top: auto;">
+              „Quantität statt Qualität ist nun angesagt, Expansion statt Tradition, Werbung statt Würde, Zirkus statt Kunst.“
+              <span class="quote-attrib">Daniela Strigl, „Die Krise der Pferde“, Die Welt, 09.07.2015</span>
+            </blockquote>
+          </article>
+        </div>
+      </div>
+
+      <!-- Friederike Bubenheimer-Erhart Triad -->
+      <div id="dossier-bubenheimer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: var(--hairline); padding-bottom: var(--space-xs);">
+          <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.4rem; margin: 0;">Friederike Bubenheimer-Erharts Interventionen (2022–2026)</h3>
+          <span class="label-kicker" style="color: var(--tertiary);">Pferderevue · Der Standard</span>
+        </div>
+
+        <div class="triad-grid">
+          <article class="triad-card">
+            <span class="tag-stamp">September 2022 · Pferderevue 9/2022</span>
+            <h4 class="card-title">„Glückliche Wende oder bitteres Ende?“</h4>
+            <p class="prose" style="font-size: 0.92rem;">
+              Kurz vor dem Ende der Ära Sonja Klima und angesichts eines neuen Aufsichtsratsvorsitzenden sowie eines neuen Eigentümervertreters fordert Bubenheimer-Erhart einen grundsätzlichen Kurswechsel. Die Ausgliederung von 2001 habe beiden Kulturschätzen — der Wiener Reitakademie und dem Gestüt Piber — erheblich geschadet.
+            </p>
+            <blockquote class="quote-block" style="margin-top: auto;">
+              „Nun könnte ein Kurswechsel erfolgen. Dieser wäre dringend geboten, denn die historische Reitakademie und ihr Gestüt drohen endgültig zu einem banalen Spektakel zu verkommen.“
+              <span class="quote-attrib">Friederike Bubenheimer-Erhart, Gastkommentar, Pferderevue 9/2022</span>
+            </blockquote>
+          </article>
+
+          <article class="triad-card">
+            <span class="tag-stamp error">29.07.2024 · Der Standard</span>
+            <h4 class="card-title">„Fehlgeleitete Pferdewelt: Die Ehrung gehört aberkannt“</h4>
+            <p class="prose" style="font-size: 0.92rem;">
+              Anlässlich des weltweiten Peitschen-Skandals um die britische Olympiasiegerin <strong>Charlotte Dujardin</strong> (2024) richtet Bubenheimer-Erhart den Blick auf die Verflechtung der Spanischen Hofreitschule mit dem modernen Turniersport: Dujardin war <strong>2017</strong> von der Hofreitschule geehrt worden. Bubenheimer-Erhart fordert die Aberkennung dieser Ehrung und kritisiert die jahrelange Anbiederung an prominente Sportdressur-Stars, die mit klassischer, pferdefreundlicher Reitkunst unvereinbar sei.
+            </p>
+            <div class="tag-row" style="margin-top: auto;">
+              <span class="tag-stamp error">Dujardin-Ehrung 2017</span>
+              <span class="tag-stamp">Sportdressur vs. Klassik</span>
+            </div>
+          </article>
+
+          <article class="triad-card">
+            <span class="tag-stamp error">01.04.2026 · Der Standard</span>
+            <h4 class="card-title">„Was die Hofreitschule bräuchte und was sie bekommt“</h4>
+            <p class="prose" style="font-size: 0.92rem;">
+              Exakt zum Amtsantritt von <strong>Mag. Alexandra Kaszay</strong> am 1. April 2026 legt Bubenheimer-Erhart den Finger in die strukturelle Wunde: Statt einer dringend benötigten hippologischen und kunstfachlichen Erneuerung kehren mit der neuen Leitung aus dem Kongress- und Eventgeschäft (<em>Hofburg Vienna</em>) sowie den personellen Verflechtungen im Aufsichtsrat jene Strukturen aus der Ära Gürtler zurück, in denen Repräsentation, Vermarktung und Eventökonomie Vorrang vor der klassischen Ausbildung genießen.
+            </p>
+            <div class="tag-row" style="margin-top: auto;">
+              <span class="tag-stamp error">Rückkehr von Gürtler-Strukturen</span>
+              <span class="tag-stamp">Aufsichtsrats-Kontinuität</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EPOCHE V (2019-2026) -->
+    <section id="epoche-5" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Epoche V · 2019–2026</span>
+          <h2>Governance-Turbulenzen, Rechnungshof-Rüge und der Neustart 2026</h2>
+        </div>
+        <span class="section-meta">Vier Geschäftsführungen in sieben Jahren</span>
+      </div>
+
+      <p class="prose">
+        Mit dem Abschied von Elisabeth Gürtler am 1. März 2019 endete die personelle Krise keineswegs. Vielmehr folgte eine Serie politisch umstrittener Bestellungen, interner Verwerfungen, Prüfberichte und abrupter Entlassungen, die bis in die Gegenwart vom April 2026 reicht.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Amtszeit</th>
+              <th>Geschäftsführung</th>
+              <th>Zentrale Ereignisse &amp; Governance-Befund</th>
+              <th>Status / Ausgang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-col">01.03.2019 – 30.11.2022</td>
+              <td><strong>Sonja Klima</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">(mit Erwin Klissenbauer)</span></td>
+              <td>Bestellung im Jänner 2019 entgegen der Empfehlung des Fachbeirats. Geschlossener Rücktritt des Fachbeirats („Postenschacher“, „Fehlbesetzung“) sowie Rücktritt von Aufsichtsrat <strong>Martin Bartenstein</strong>. In ihre Amtszeit fällt die <strong>Rechnungshof-Prüfung (2020/21)</strong> über 2014–2019: Rüge von Liquiditätsengpässen seit 2001, Existenzgefährdung 2014, fehlendem Controlling, fehlender Zuchtstrategie und Tierschutzmängeln. Jänner 2022 Rücktritt von Aufsichtsratschef Johann Marihart.</td>
+              <td><span class="tag-stamp">Nicht verlängert</span><br><span style="font-size: 0.82rem; color: var(--on-surface-variant);">Letztgereihte im Hearing 2022</span></td>
+            </tr>
+            <tr>
+              <td class="num-col">01.12.2022 – 16.09.2025</td>
+              <td><strong>Dr. Alfred Hudler</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">(Alleingeschäftsführer)</span></td>
+              <td>Branchenfremder Getränke-Manager (Ex-Vöslauer-Chef, Ottakringer-Vorstand) übernimmt nach Ausscheiden Klimas und Klissenbauers. Eine interne <strong>Mitarbeiterbefragung 2023</strong> macht Kritik am Umgang mit jungen Pferden und an betrieblichen Abläufen öffentlich und zieht eine Ministeriums-Prüfung nach sich. Interne Revision zu Spesen- und Dienstreiseabrechnungen.</td>
+              <td><span class="tag-stamp error">Fristlos entlassen</span><br><span style="font-size: 0.82rem; color: var(--on-surface-variant);">Abberufung am 16.09.2025</span></td>
+            </tr>
+            <tr>
+              <td class="num-col">09/2025 – 03/2026</td>
+              <td><strong>Maria Patek</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">(interimistisch)</span></td>
+              <td>Die frühere Landwirtschaftsministerin übernimmt nach Hudlers Abberufung vorübergehend die Geschäftsführung, um den Betrieb zwischen Wien, Piber und Heldenberg während der Neuausschreibung zu stabilisieren.</td>
+              <td><span class="tag-stamp sage">Interims-Mandat beendet</span></td>
+            </tr>
+            <tr>
+              <td class="num-col">Seit 01.04.2026</td>
+              <td><strong>Mag. Alexandra Kaszay</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">(Wien, Piber, Heldenberg)</span></td>
+              <td>Langjährige Alleingeschäftsführerin der <em>Hofburg Vienna</em> (zuvor Lauda Air, Sony DADC, Ernst &amp; Young; WU Wien) wird am 10.03.2026 präsentiert und tritt am <strong>1. April 2026</strong> an. Während offizielle Stellen auf Strategie, Controlling und Tourismus setzen, warnt Friederike Bubenheimer-Erhart am selben Tag im <em>Standard</em> vor einer Rückkehr alter Gürtler-Strukturen und fehlender klassisch-hippologischer Führungskompetenz.</td>
+              <td><span class="tag-stamp">Aktuelle Leitung</span><br><span style="font-size: 0.82rem; color: var(--on-surface-variant);">Kursentscheidung 2026 offen</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="inline-note">
+        <summary>
+          <span>Rechtliche &amp; ökonomische Rahmenbedingungen im aktuellen Beteiligungsbericht (2025–2028)</span>
+          <span class="label-kicker" style="color: var(--tertiary);">Aufklappen</span>
+        </summary>
+        <p class="prose">
+          Laut dem amtlichen <em>Beteiligungsbericht 2027 und 2028</em> des Bundesministeriums für Finanzen (BMF, 2026) bleibt die „Spanische Hofreitschule – Lipizzanergestüt Piber Gesellschaft öffentlichen Rechts“ (FN 204366p, BGBl. I Nr. 115/2000, seit 2017 umbenannt) eine nichtfinanzielle Kapitalgesellschaft (Sektor S.11) im <strong>100%igen Bundeseigentum</strong>. Der gesetzliche Auftrag verpflichtet die Gesellschaft weiterhin ausdrücklich zur Bewahrung der klassischen Reitkunst, der Lipizzanerzucht in Piber und des Trainingszentrums Heldenberg — ein Dauerspagat zwischen kulturellem Gemeinwohlauftrag und wirtschaftlicher Eigenverantwortung.
+        </p>
+      </details>
+    </section>
+
+    <!-- SECTION 6: VOLLSTÄNDIGES QUELLENVERZEICHNIS -->
+    <section id="quellen" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">Dokumentation &amp; Nachvollziehbarkeit</span>
+          <h2>Vollständiges Quellenverzeichnis</h2>
+        </div>
+        <span class="section-meta" id="bib-count">16 ausgewertete Quellen</span>
+      </div>
+
+      <div class="bib-controls">
+        <div class="field-group">
+          <label class="field-label" for="bib-search">Quellen durchsuchen (Autor, Titel oder Medium)</label>
+          <input type="text" id="bib-search" class="field-input" oninput="filterBibliography()" placeholder="z. B. Strigl, Bubenheimer, Rechnungshof, Thiel …">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bib-category">Quellenkategorie</label>
+          <select id="bib-category" class="field-select" onchange="filterBibliography()">
+            <option value="alle">Alle Kategorien (16)</option>
+            <option value="publizistik">Publizistik &amp; Fachkommentare (Strigl, Bubenheimer-Erhart, Thiel)</option>
+            <option value="amtlich">Gesetze, Rechnungshof &amp; amtliche Berichte</option>
+            <option value="wissenschaft">Wissenschaft, Historie &amp; Nachschlagewerke</option>
+            <option value="aktuell">Aktuelle Berichterstattung (2022–2026)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 110px;">Jahr / Datum</th>
+              <th style="width: 240px;">Autor:in / Institution</th>
+              <th>Titel &amp; Medium</th>
+              <th style="width: 170px;">Kategorie</th>
+            </tr>
+          </thead>
+          <tbody id="bib-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <span>Spanische Hofreitschule Wien &amp; Lipizzanergestüt Piber · Chronik 1562–2026</span>
+      <span>Alle Fakten, Zahlen und Zitate gemäß ausgewertetem Quellenbestand (Stand 2026)</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Daten: Interaktiver Zeitstrahl (alle strings in Backticks)
+    const TIMELINE_DATA = [
+      {
+        id: `m-1565`,
+        year: `1562 / 1565`,
+        title: `Höfische Gründung & „Thumblplatz“ an der Hofburg`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `Unter Kaiser Ferdinand I. und Maximilian II. etablieren spanische Pferde und Bereiter eine eigenständige Wiener Hofreittradition. 1562–1569 erfolgt der Umbau der Stallburg; am 20. September 1565 verzeichnet eine Hofkammer-Rechnung 100 Gulden „zur Aufrichtung des Thumblplatz im Garten in der Burg alhie“ — das urkundlich belegte Gründungsjahr.`,
+        figures: `100 Gulden (1565) · Umbau Stallburg 1565–1569`,
+        source: `Spanische Hofreitschule – Wikipedia; Lorenz Mikoletzky, MÖStA 1985`
+      },
+      {
+        id: `m-1580`,
+        year: `1580`,
+        title: `Gründung des Hofgestüts Lipizza`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `Erzherzog Karl II. von Innerösterreich gründet im Karst das Hofgestüt Lipizza (Lipica). Spanische, neapolitanische und bodenständige Blutlinien bilden fortan die züchterische Grundlage der barocken Lipizzaner.`,
+        figures: `Gründung 1580 · Karstgestüt Lipizza`,
+        source: `Daniela Strigl, Die Welt 2015; Wikipedia „Lipizzan“`
+      },
+      {
+        id: `m-1735`,
+        year: `1729–1735`,
+        title: `Bau der barocken Winterreitschule`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `Kaiser Karl VI. lässt die Winterreitschule in der Wiener Hofburg nach Plänen von Joseph Emanuel Fischer von Erlach errichten. Bis heute bildet die weiße Säulenhalle mit dem Porträt Karls VI. in der Kaiserloge das architektonische Zentrum der Hohen Schule.`,
+        figures: `Bauzeit 1729–1735 · Wiener Hofburg`,
+        source: `Alois Podhajsky (zitiert in Univ. Liverpool Thesis); Lipizzan Wikipedia`
+      },
+      {
+        id: `m-1898`,
+        year: `1898`,
+        title: `Kodifizierung der „Directiven“`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `Franz von Holbein und Oberbereiter Johann Meixner fassen die über Jahrhunderte mündlich überlieferten Ausbildungsgrundsätze der klassischen Wiener Reitkunst erstmals verbindlich schriftlich zusammen.`,
+        figures: `Allgemeine Ausbildungsrichtlinien 1898`,
+        source: `Quellenzusammenstellung Spanische Hofreitschule`
+      },
+      {
+        id: `m-1918`,
+        year: `1918`,
+        title: `Ende der Monarchie & Rettung in der Republik`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `Nach dem Ersten Weltkrieg fällt Lipizza an Italien, die Zucht wird nach Piber in der Steiermark verlegt. Um die drohende Liquidierung und Schlachtung der Schulhengste abzuwenden, öffnet die junge Republik die Vorführungen erstmals für das Publikum. Graf Rudolf van der Straten und Hofoberbereiter Mauritius Herold sichern das Überleben der Lehre.`,
+        figures: `Anschluss ans Landwirtschaftsministerium · öffentliche Vorführungen`,
+        source: `Daniela Strigl, Die Welt 2015; Wikipedia „Spanische Hofreitschule“`
+      },
+      {
+        id: `m-1938`,
+        year: `1938–1945`,
+        title: `NS-Zeit, Wehrmacht & Rettung unter Podhajsky`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `1938 wird die Institution in „Spanische Reitschule“ umbenannt und 1939 der Wehrmacht unterstellt. Unter dem legendären Oberst Alois Podhajsky gelingt 1945 die Evakuierung der Lipizzaner aus Hostau (Böhmen) mit Unterstützung von US-Truppen — die Rasse und Schule bleiben für Österreich erhalten.`,
+        figures: `1938 Umbenennung · 1945 Evakuierung Hostau`,
+        source: `Daniela Strigl, Falter/Engl. Fassung 2011; Wikipedia`
+      },
+      {
+        id: `m-1964`,
+        year: `1964–1974`,
+        title: `Warnung von Oberst Hans Handler vor Kommerzialisierung`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `Hofreitschulleiter Oberst Hans Handler warnt früh davor, die zur Fremdenverkehrsattraktion gewordene Institution zu einem reinen Tourismusunternehmen zu degradieren. Sein Leitsatz: Der Wert der Schule liege im Niveau, das mit jedem Pferd neu erarbeitet werden müsse — Überanstrengung von Mensch und Tier markiere die Grenze.`,
+        figures: `Amtszeit 1964–1974`,
+        source: `Dr. Ulrike Thiel, Cavallo Nov. 2014; Handler/Lessing 1972`
+      },
+      {
+        id: `m-1992`,
+        year: `bis 1992`,
+        title: `Direktion Dr. Jaromir Oulehla`,
+        category: `klassik`,
+        categoryLabel: `Reitkunst & Zucht`,
+        summary: `Dr. Jaromir Oulehla leitet die Spanische Reitschule in der Spätphase der staatlichen Bundesverwaltung. Auch nach seinem Ausscheiden 1992 bleibt er einer der profiliertesten Verteidiger der klassischen Lehre — 2004 warnt er vor der Illusion, die Zucht zur „Goldgrube“ zu machen, und 2010 unterzeichnet er den Offenen Brief gegen die Überlastung der Hengste.`,
+        figures: `Ende der rein staatlichen Direktions-Ära`,
+        source: `Ulrike Thiel Transkript 2015; Quellenbestand`
+      },
+      {
+        id: `m-2001`,
+        year: `01.01.2001`,
+        title: `Ausgliederung per Sondergesetz (BGBl. I Nr. 115/2000)`,
+        category: `oekonomie`,
+        categoryLabel: `Ausgliederung & Ökonomie`,
+        summary: `Als Prestigeprojekt der Privatisierungsoffensive unter Bundeskanzler Wolfgang Schüssel werden Schule und Gestüt Piber in eine zu 100 % bundeseigene Gesellschaft öffentlichen Rechts ausgegliedert und wieder in „Spanische Hofreitschule“ umbenannt („Klingender Name, klingende Münze“ – Strigl).`,
+        figures: `100 % Bundeseigentum · FN 204366p`,
+        source: `Spanische Hofreitschule-Gesetz; Beteiligungsbericht BMF 2026; Strigl 2004/2015`
+      },
+      {
+        id: `m-2004`,
+        year: `2001–2005`,
+        title: `Geschäftsführung Dr. Werner Pohl & Stuten-Aufstockung`,
+        category: `oekonomie`,
+        categoryLabel: `Ausgliederung & Ökonomie`,
+        summary: `Um das strukturell defizitäre Gestüt Piber rentabler zu machen, stockt der erste Geschäftsführer Dr. Werner Pohl den Mutterstuten-Bestand von 64 auf 71 auf (Ziel: 80–85) und verstärkt die Ausbildung zum Verkauf. 2004 veröffentlicht Daniela Strigl ihren Essay „424 Jahre Lipizzaner“.`,
+        figures: `64 → 71 Mutterstuten (Ziel 80–85)`,
+        source: `Quellenbestand; Daniela Strigl 2004`
+      },
+      {
+        id: `m-2005`,
+        year: `2005–2007`,
+        title: `Armin Aigner & Verlegung der Sommerferien nach Heldenberg`,
+        category: `oekonomie`,
+        categoryLabel: `Ausgliederung & Ökonomie`,
+        summary: `Unter Geschäftsführer Armin Aigner werden die traditionellen Sommerferien der Schulhengste von der kostengünstigen Wiener Hermesvilla in das niederösterreichische Trainingszentrum Heldenberg verlegt — ein Kostentreiber, der später in der Wirtschaftlichkeitsdebatte kritisiert wird.`,
+        figures: `Hermesvilla → Heldenberg (NÖ)`,
+        source: `Quellenbestand; Keymedia 2026`
+      },
+      {
+        id: `m-2007`,
+        year: `01.12.2007`,
+        title: `Amtsantritt Elisabeth Gürtler — „Quantität statt Qualität“`,
+        category: `oekonomie`,
+        categoryLabel: `Ausgliederung & Ökonomie`,
+        summary: `Landwirtschaftsminister Erwin Pröll bestellt Hotel-Sacher-Chefin Elisabeth Gürtler (neben Erwin Klissenbauer) zur Geschäftsführerin. Die öffentlichen Vorführungen steigen von ca. 45 auf 75 pro Jahr (teils 2 pro Tag), Hengstferien werden extrem verkürzt, die Hengstzahl fast verdoppelt, während das erfahrene Reitpersonal schrumpft.`,
+        figures: `45 → 75 Vorführungen · 13 Bereiter · 2 von 4 Oberbereitern`,
+        source: `Daniela Strigl, Die Welt 2015; Ulrike Thiel, Cavallo 2014`
+      },
+      {
+        id: `m-2008`,
+        year: `Mai 2008`,
+        title: `Erste Rollkur-/Hyperflexion-Fotos von Dr. Ulrike Thiel`,
+        category: `tierschutz`,
+        categoryLabel: `Rollkur & Tierschutz`,
+        summary: `In der öffentlichen Morgenarbeit dokumentiert die Reitsportpsychologin Dr. Ulrike Thiel ab Mai 2008 Hengste mit stark eingerollten Hälsen (Hyperflexion). Über Georg Wahl und Christine Stückelberger gelangen die Aufnahmen bereits 2008 an die Direktion; Prof. Christine Aurich (Vetmeduni Wien) bestätigt später zweifelsfrei die klassische Rollkur.`,
+        figures: `Dokumentation 2008–2014 · Gutachten Prof. Aurich`,
+        source: `Ulrike Thiel, Cavallo Nov. 2014 & Kurier 07.07.2015`
+      },
+      {
+        id: `m-2010`,
+        year: `Jänner 2010`,
+        title: `Offener Brief gegen Überlastung & Oberbereiter-Absetzung`,
+        category: `governance`,
+        categoryLabel: `Governance & Führung`,
+        summary: `Der Freundeskreis (unterzeichnet u. a. von Ex-Direktor Jaromir Oulehla) warnt in einem Offenen Brief an Minister Niki Berlakovich vor Lahmheiten, Verletzungen und Qualitätsverfall durch doppelte Auftrittszahlen sowie die Dienstfreistellung von 2 der 4 Oberbereiter, wodurch die mündliche Weitergabe der Directiven an Eleven gefährdet sei.`,
+        figures: `2 von 4 Oberbereitern außer Dienst · Offener Brief`,
+        source: `Transkript Ulrike Thiel (Jan. 2010)`
+      },
+      {
+        id: `m-2011`,
+        year: `2011`,
+        title: `−24 Mio. € Defizit, Suizid eines Bereiters & Strigls „Falter“-Analyse`,
+        category: `tierschutz`,
+        categoryLabel: `Rollkur & Tierschutz`,
+        summary: `Marion Laggers Masterarbeit weist ein kumuliertes Defizit von 24 Mio. € seit der Ausgliederung nach. Am 19. September 2011 nimmt sich ein langjähriger, hochgeachteter Bereiter in seinem Dienstzimmer das Leben. Am 18. Oktober 2011 erscheint Daniela Strigls Falter-Essay „Weiße Pferde, dunkle Zeiten“.`,
+        figures: `−24 Mio. € Defizit (bis 2011) · Suizid 19.09.2011`,
+        source: `Daniela Strigl, Falter 42/2011; Marion Lagger 2011`
+      },
+      {
+        id: `m-2014`,
+        year: `2014`,
+        title: `Anky-van-Grunsven-Eklat, „Kasse statt Klassik“ & Existenzgefahr`,
+        category: `tierschutz`,
+        categoryLabel: `Rollkur & Tierschutz`,
+        summary: `Im Mai 2014 sorgt die Einladung der niederländischen Rollkur-Vertreterin Anky van Grunsven als Gala-Moderatorin in Amsterdam für weltweite Kritik; im November folgt Ulrike Thiels Cavallo-Bericht „Kasse statt Klassik“. Zudem konstatiert der Rechnungshof später, dass 2014 sogar die wirtschaftliche Existenz des Unternehmens gefährdet war.`,
+        figures: `Amsterdam-Gala Nov. 2014 · Existenzgefährdung 2014 (ACA)`,
+        source: `Cavallo Nov. 2014; Rechnungshof (Court of Audit Austria)`
+      },
+      {
+        id: `m-2015`,
+        year: `2015`,
+        title: `450-Jahr-Jubiläum, „Pluto Dispinta“, UNESCO & „Die Krise der Pferde“`,
+        category: `tierschutz`,
+        categoryLabel: `Rollkur & Tierschutz`,
+        summary: `Während die Hofreitschule ihr 450. Jubiläum feiert und im Dezember 2015 in die UNESCO-Liste aufgenommen wird, verzeichnet Piber ein Rekordtief von nur 31 Fohlen. Im Oktober stirbt der fünfjährige Hengst Pluto Dispinta nach verspäteter Zahnbehandlung („natürliche Selektion“). Daniela Strigl veröffentlicht „Die Krise der Pferde“ in „Die Welt“.`,
+        figures: `31 Fohlen in Piber · 100.000 € Schaden (Pluto Dispinta)`,
+        source: `Daniela Strigl, Die Welt 09.07.2015; Wikipedia UNESCO 2015`
+      },
+      {
+        id: `m-2019`,
+        year: `01.03.2019`,
+        title: `Sonja Klima bestellt — Fachbeirat tritt geschlossen zurück`,
+        category: `governance`,
+        categoryLabel: `Governance & Führung`,
+        summary: `Nach dem Ende von Gürtlers Amtszeit wird Sonja Klima gegen das ausdrückliche Votum des Fachbeirats zur Geschäftsführerin (neben Klissenbauer) ernannt. Der Fachbeirat tritt wegen „Postenschacher“ und „Fehlbesetzung“ geschlossen zurück; auch Aufsichtsrat Martin Bartenstein scheidet aus.`,
+        figures: `Amtsantritt 01.03.2019 · Beiratsrücktritt`,
+        source: `Wikipedia „Sonja Klima“; Rheinlands Reiter+Pferde 2025`
+      },
+      {
+        id: `m-2020`,
+        year: `2020–2022`,
+        title: `Rechnungshof-Rüge & Bubenheimer-Erharts „Kurswechsel“-Appell`,
+        category: `governance`,
+        categoryLabel: `Governance & Führung`,
+        summary: `Der Rechnungshof prüft die Jahre 2014–2019 (inkl. 2020) und rügt fehlendes Controlling, eine fehlende Zuchtstrategie und Tierschutzmängel. Im Jänner 2022 tritt Aufsichtsratschef Johann Marihart zurück; im September 2022 warnt Friederike Bubenheimer-Erhart in der „Pferderevue“ vor dem Abgleiten ins „banale Spektakel“.`,
+        figures: `RH-Bericht (2014–2019/20) · Pferderevue 9/2022`,
+        source: `Rechnungshof Austria; Bubenheimer-Erhart 2022; PCG-Bericht 2022`
+      },
+      {
+        id: `m-2022`,
+        year: `01.12.2022`,
+        title: `Alfred Hudler & Mitarbeiterbefragung 2023`,
+        category: `governance`,
+        categoryLabel: `Governance & Führung`,
+        summary: `Mit Dr. Alfred Hudler übernimmt erstmals ein branchenfremder Getränke-Manager (Vöslauer, Ottakringer) als Alleingeschäftsführer; Sonja Klima scheidet als Letztgereihte im Hearing aus. 2023 wird eine Mitarbeiterbefragung öffentlich, die Kritik am Umgang mit jungen Pferden und internen Abläufen äußert und eine Ministeriumsprüfung auslöst.`,
+        figures: `Alleingeschäftsführer ab 01.12.2022 · Umfrage 2023`,
+        source: `Hooforia 2022; Keymedia 2026; PCG-Bericht 2022`
+      },
+      {
+        id: `m-2024`,
+        year: `29.07.2024`,
+        title: `Debatte um Dujardin-Ehrung 2017 („Der Standard“)`,
+        category: `tierschutz`,
+        categoryLabel: `Rollkur & Tierschutz`,
+        summary: `Nach dem olympischen Peitschen-Skandal um Charlotte Dujardin fordert Friederike Bubenheimer-Erhart im „Standard“, die 2017 von der Spanischen Hofreitschule verliehene Ehrung abzuerkennen, und kritisiert die unkritische Nähe zum modernen Turniersport.`,
+        figures: `Ehrung 2017 · Forderung Aberkennung 2024`,
+        source: `Friederike Bubenheimer-Erhart, Der Standard 29.07.2024`
+      },
+      {
+        id: `m-2025`,
+        year: `2025–2026`,
+        title: `Entlassung Hudlers (16.09.2025), Interim Patek & Start Kaszay (01.04.2026)`,
+        category: `governance`,
+        categoryLabel: `Governance & Führung`,
+        summary: `Am 16. September 2025 entlässt der Aufsichtsrat Alfred Hudler fristlos nach internen Revisionsprüfungen zu Spesen- und Dienstreisen; Ex-Ministerin Maria Patek übernimmt interimistisch. Am 1. April 2026 startet Alexandra Kaszay (zuvor Hofburg Vienna) — begleitet von Bubenheimer-Erharts Standard-Kritik an wiederkehrenden Gürtler-Strukturen im Aufsichtsrat.`,
+        figures: `16.09.2025 Entlassung · 01.04.2026 Amtsantritt Kaszay`,
+        source: `Reiter+Pferde 2025; BMF 2026; Keymedia 2026; Der Standard 01.04.2026`
+      }
+    ];
+
+    let activeFilter = `alle`;
+    let selectedMilestoneId = TIMELINE_DATA[0].id;
+    let currentChartInstance = null;
+    let currentChartMode = `load`;
+
+    function getFilteredMilestones() {
+      if (activeFilter === `alle`) return TIMELINE_DATA;
+      return TIMELINE_DATA.filter(function(item) { return item.category === activeFilter; });
+    }
+
+    function renderTimelineList() {
+      const listEl = document.getElementById(`timeline-list`);
+      const countEl = document.getElementById(`timeline-count`);
+      if (!listEl) return;
+
+      const items = getFilteredMilestones();
+      if (countEl) {
+        countEl.textContent = items.length + ` dokumentierte Meilensteine`;
+      }
+
+      const stillVisible = items.some(function(item) { return item.id === selectedMilestoneId; });
+      if (!stillVisible && items.length > 0) {
+        selectedMilestoneId = items[0].id;
+      }
+
+      listEl.innerHTML = items.map(function(item) {
+        const selectedClass = item.id === selectedMilestoneId ? ` is-selected` : ``;
+        return `<button type="button" class="timeline-item${selectedClass}" role="option" aria-selected="${item.id === selectedMilestoneId}" onclick="selectMilestone('${item.id}')">` +
+          `<span class="timeline-year">${item.year}</span>` +
+          `<span class="timeline-title">${item.title}</span>` +
+          `</button>`;
+      }).join(``);
+
+      renderTimelineDetail();
+    }
+
+    function renderTimelineDetail() {
+      const detailEl = document.getElementById(`timeline-detail`);
+      if (!detailEl) return;
+
+      const item = TIMELINE_DATA.find(function(m) { return m.id === selectedMilestoneId; }) || TIMELINE_DATA[0];
+      if (!item) return;
+
+      let stampClass = `tag-stamp`;
+      if (item.category === `klassik`) stampClass = `tag-stamp sage`;
+      if (item.category === `tierschutz` || item.category === `governance`) stampClass = `tag-stamp error`;
+
+      detailEl.innerHTML =
+        `<div class="timeline-detail-head">` +
+          `<span class="label-kicker" style="color: var(--tertiary);">${item.year}</span>` +
+          `<span class="${stampClass}">${item.categoryLabel}</span>` +
+        `</div>` +
+        `<h3>${item.title}</h3>` +
+        `<p class="prose">${item.summary}</p>` +
+        `<div class="panel-sage" style="padding: var(--space-md);">` +
+          `<span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Kennzahlen &amp; Fakten</span>` +
+          `<strong style="font-family: var(--font-label); font-size: 0.88rem; color: var(--primary);">${item.figures}</strong>` +
+        `</div>` +
+        `<div style="font-size: 0.85rem; color: var(--on-surface-variant); border-top: var(--hairline); padding-top: var(--space-sm);">` +
+          `<strong>Quellenbasis:</strong> ${item.source}` +
+        `</div>`;
+    }
+
+    function filterTimeline(cat, btn) {
+      activeFilter = cat;
+      const buttons = document.querySelectorAll(`[data-filter]`);
+      buttons.forEach(function(b) { b.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+      renderTimelineList();
+    }
+
+    function selectMilestone(id) {
+      selectedMilestoneId = id;
+      renderTimelineList();
+    }
+
+    // 2. Chart.js Diagramm (Auslastung vs. Wirtschaftlichkeit)
+    function initOrUpdateChart(mode) {
+      const canvas = document.getElementById(`srs-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cSage = styles.getPropertyValue(`--data-1`).trim();
+      const cGold = styles.getPropertyValue(`--data-2`).trim();
+      const cError = styles.getPropertyValue(`--data-3`).trim();
+      const cGray = styles.getPropertyValue(`--data-4`).trim();
+      const cGrid = styles.getPropertyValue(`--chart-grid`).trim();
+      const cText = styles.getPropertyValue(`--on-surface`).trim();
+
+      if (currentChartInstance) {
+        currentChartInstance.destroy();
+      }
+
+      const titleEl = document.getElementById(`chart-title`);
+      const captionEl = document.getElementById(`chart-caption`);
+
+      if (mode === `load`) {
+        if (titleEl) titleEl.textContent = `Auslastungsdruck: Vorführungen, Fohlenjahrgang und Fachpersonal`;
+        if (captionEl) captionEl.textContent = `Die Zahl öffentlicher Vorführungen stieg unter Elisabeth Gürtler um rund 67 % (45 auf 75/Jahr, zzgl. Tourneen), während nur noch 13 Bereiter und zeitweise 2 von 4 Oberbereitern im Einsatz standen und die Geburten in Piber 2015 auf 31 Fohlen sanken.`;
+
+        currentChartInstance = new Chart(canvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: [
+              `Vorführungen/Jahr (Vor-Gürtler)`,
+              `Vorführungen/Jahr (Ära Gürtler)`,
+              `Mutterstuten Piber (2001)`,
+              `Mutterstuten Piber (Pohl 2005)`,
+              `Fohlenjahrgang Piber (2015)`,
+              `Aktive Bereiter (2015)`
+            ],
+            datasets: [{
+              label: `Dokumentierter Kennwert`,
+              data: [45, 75, 64, 71, 31, 13],
+              backgroundColor: [cGray, cError, cSage, cGold, cError, cError],
+              borderRadius: 2,
+              barPercentage: 0.62
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `Wert: ` + ctx.parsed.y;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: { color: cText, font: { family: `'IBM Plex Mono', monospace`, size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cText, font: { family: `'Inter', sans-serif`, size: 11 } }
+              }
+            }
+          }
+        });
+      } else {
+        if (titleEl) titleEl.textContent = `Ökonomische Schere: Kumuliertes Defizit vs. kolportierter Imagewert`;
+        if (captionEl) captionEl.textContent = `Dem bis 2011 aufgelaufenen Gesamtdefizit von −24 Mio. € (Marion Lagger 2011; Existenzgefahr 2014 laut Rechnungshof) stand ein in Standortdebatten angeführter Image- und Werbewert von 120 Mio. € für Wien und Österreich gegenüber.`;
+
+        currentChartInstance = new Chart(canvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: [
+              `Kumuliertes Defizit nach Ausgliederung (bis 2011)`,
+              `Geschätzter Wert 1 ausgebildeter Hengst (0,1 Mio. €)`,
+              `Kolportierter Image-/Werbewert für Wien & Österreich`
+            ],
+            datasets: [{
+              label: `Millionen Euro`,
+              data: [-24, 0.1, 120],
+              backgroundColor: [cError, cGold, cSage],
+              borderRadius: 2,
+              barPercentage: 0.48
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ctx.parsed.y + ` Mio. €`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                grid: { color: cGrid },
+                ticks: {
+                  color: cText,
+                  font: { family: `'IBM Plex Mono', monospace`, size: 11 },
+                  callback: function(v) { return v + ` Mio. €`; }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cText, font: { family: `'Inter', sans-serif`, size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function switchChartMode(mode) {
+      currentChartMode = mode;
+      const btnLoad = document.getElementById(`btn-chart-load`);
+      const btnFinance = document.getElementById(`btn-chart-finance`);
+      if (btnLoad) btnLoad.classList.toggle(`is-active`, mode === `load`);
+      if (btnFinance) btnFinance.classList.toggle(`is-active`, mode === `finance`);
+      initOrUpdateChart(mode);
+    }
+
+    // 3. Author Dossier Switcher (Strigl & Bubenheimer-Erhart)
+    function setAuthorView(mode) {
+      const sBox = document.getElementById(`dossier-strigl`);
+      const bBox = document.getElementById(`dossier-bubenheimer`);
+      const btnBoth = document.getElementById(`btn-author-both`);
+      const btnS = document.getElementById(`btn-author-strigl`);
+      const btnB = document.getElementById(`btn-author-bubenheimer`);
+
+      if (btnBoth) btnBoth.classList.toggle(`is-active`, mode === `both`);
+      if (btnS) btnS.classList.toggle(`is-active`, mode === `strigl`);
+      if (btnB) btnB.classList.toggle(`is-active`, mode === `bubenheimer`);
+
+      if (sBox) sBox.style.display = (mode === `both` || mode === `strigl`) ? `flex` : `none`;
+      if (bBox) bBox.style.display = (mode === `both` || mode === `bubenheimer`) ? `flex` : `none`;
+    }
+
+    // 4. Vollständiges Quellenverzeichnis (Autor, Titel, Medium, Jahr/Datum)
+    const BIBLIOGRAPHY = [
+      {
+        date: `2004`,
+        author: `Daniela Strigl`,
+        title: `424 Jahre Lipizzaner – Die Hohe Schule der Zucht und die Zucht der Hohen Schule`,
+        medium: `Vermehrung. Die Geheimnisse der Multiplikation (Edition Gutenberg, S. 34–49; Nachdruck Freundeskreis der Spanischen Hofreitschule)`,
+        category: `publizistik`,
+        categoryLabel: `Publizistik`
+      },
+      {
+        date: `18.10.2011`,
+        author: `Daniela Strigl`,
+        title: `Weiße Pferde, dunkle Zeiten. Lahmende Lipizzaner, verzweifelte Bereiter, mangelhafte Restrukturierung`,
+        medium: `Falter (Wien), Ausgabe 42/2011 (sowie englische Übersetzung / Dokumentation bei HippoCampus)`,
+        category: `publizistik`,
+        categoryLabel: `Publizistik`
+      },
+      {
+        date: `09.07.2015`,
+        author: `Daniela Strigl`,
+        title: `Die Krise der Pferde. Was wird aus den Lipizzanern?`,
+        medium: `Die Welt / Welt am Sonntag`,
+        category: `publizistik`,
+        categoryLabel: `Publizistik`
+      },
+      {
+        date: `Sept. 2022`,
+        author: `Friederike Bubenheimer-Erhart`,
+        title: `Glückliche Wende oder bitteres Ende? (Gastkommentar Kurz & Bündig 7)`,
+        medium: `Pferderevue, Ausgabe 9/2022`,
+        category: `publizistik`,
+        categoryLabel: `Publizistik`
+      },
+      {
+        date: `29.07.2024`,
+        author: `Friederike Bubenheimer-Erhart`,
+        title: `Fehlgeleitete Pferdewelt: Die Ehrung gehört aberkannt (zur Dujardin-Ehrung 2017)`,
+        medium: `Der Standard (Wien)`,
+        category: `publizistik`,
+        categoryLabel: `Publizistik`
+      },
+      {
+        date: `01.04.2026`,
+        author: `Friederike Bubenheimer-Erhart`,
+        title: `Was die Hofreitschule bräuchte und was sie bekommt (zur Rückkehr von Gürtler-Strukturen unter Kaszay)`,
+        medium: `Der Standard (Wien)`,
+        category: `publizistik`,
+        categoryLabel: `Publizistik`
+      },
+      {
+        date: `Nov. 2014`,
+        author: `Dr. Ulrike Thiel`,
+        title: `Kasse statt Klassik – Standpunkt des Monats (Fotoserie 2008–2013 & Analyse)`,
+        medium: `Cavallo, November 2014; dokumentiert auf HippoCampus (hippocampus-nl.com) & YouTube „1 HYPERFLEXION/LDR/Rollkur at the Spanish Riding School“`,
+        category: `publizistik`,
+        categoryLabel: `Publizistik`
+      },
+      {
+        date: `24.11.2000`,
+        author: `Republik Österreich (Nationalrat)`,
+        title: `Bundesgesetz, mit dem die Spanische Hofreitschule und das Bundesgestüt Piber rechtlich verselbstständigt werden (Spanische Hofreitschule-Gesetz)`,
+        medium: `Bundesgesetzblatt BGBl. I Nr. 115/2000 (Novellen BGBl. I Nr. 58/2017 und BGBl. I Nr. 25/2025)`,
+        category: `amtlich`,
+        categoryLabel: `Amtlich / Gesetz`
+      },
+      {
+        date: `2020–2021`,
+        author: `Rechnungshof Österreich (Court of Audit Austria)`,
+        title: `Prüfbericht Spanische Hofreitschule – Lipizzanergestüt Piber (Prüfzeitraum 2014–2019 inkl. 2020)`,
+        medium: `Rechnungshof Österreich (Bund)`,
+        category: `amtlich`,
+        categoryLabel: `Amtlich / Gesetz`
+      },
+      {
+        date: `2023`,
+        author: `Spanische Hofreitschule – Lipizzanergestüt Piber GöR`,
+        title: `Bericht nach dem Public Corporate Governance Kodex 2022`,
+        medium: `Offizieller Governance-Bericht der Gesellschaft (srs.at)`,
+        category: `amtlich`,
+        categoryLabel: `Amtlich / Gesetz`
+      },
+      {
+        date: `2026`,
+        author: `Bundesministerium für Finanzen (BMF)`,
+        title: `Beteiligungsbericht 2027 und 2028 (Kapitel Spanische Hofreitschule – Lipizzanergestüt Piber Ges. öff. Rechts)`,
+        medium: `Bundesministerium für Finanzen, Wien`,
+        category: `amtlich`,
+        categoryLabel: `Amtlich / Gesetz`
+      },
+      {
+        date: `1985 / lfd.`,
+        author: `Lorenz Mikoletzky; Wikipedia-Autoren`,
+        title: `Wie alt ist die Spanische Reitschule wirklich? (MÖStA Bd. 38, 1985) sowie Artikel „Spanische Hofreitschule“, „Lipizzan“ und „Sonja Klima“`,
+        medium: `Mitteilungen des Österreichischen Staatsarchivs / Wikipedia`,
+        category: `wissenschaft`,
+        categoryLabel: `Wissenschaft / Historie`
+      },
+      {
+        date: `o. J. (nach 2014)`,
+        author: `University of Liverpool Repository (Dissertations-Monografie)`,
+        title: `Appreciating and Evaluating the Performances of the Spanish Riding School of Vienna`,
+        medium: `University of Liverpool Research Repository (historische, ästhetische und ethische Analyse)`,
+        category: `wissenschaft`,
+        categoryLabel: `Wissenschaft / Historie`
+      },
+      {
+        date: `06.10.2022 (akt. 31.03.2025)`,
+        author: `Gloria Lucie Alter`,
+        title: `Alfred Hudler neuer Geschäftsführer der Spanischen Hofreitschule`,
+        medium: `Hooforia`,
+        category: `aktuell`,
+        categoryLabel: `Aktuelle Presse`
+      },
+      {
+        date: `18.09.2025`,
+        author: `Dominique Wehrmann`,
+        title: `Geschäftsführer der Spanischen Hofreitschule entlassen (Abberufung Alfred Hudler & Interimsleitung Maria Patek)`,
+        medium: `Rheinlands Reiter+Pferde`,
+        category: `aktuell`,
+        categoryLabel: `Aktuelle Presse`
+      },
+      {
+        date: `10.03.2026`,
+        author: `Redaktion Keymedia`,
+        title: `Neue Geschäftsführung für die Spanische Hofreitschule (Bestellung Mag. Alexandra Kaszay ab 01.04.2026 & Rückblick Mitarbeiterbefragung 2023)`,
+        medium: `Keymedia.at`,
+        category: `aktuell`,
+        categoryLabel: `Aktuelle Presse`
+      }
+    ];
+
+    function filterBibliography() {
+      const searchEl = document.getElementById(`bib-search`);
+      const catEl = document.getElementById(`bib-category`);
+      const tbody = document.getElementById(`bib-tbody`);
+      const countEl = document.getElementById(`bib-count`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `alle`;
+
+      const filtered = BIBLIOGRAPHY.filter(function(row) {
+        const matchesCat = (cat === `alle`) || (row.category === cat);
+        const haystack = (row.date + ` ` + row.author + ` ` + row.title + ` ` + row.medium).toLowerCase();
+        const matchesQuery = !query || haystack.indexOf(query) !== -1;
+        return matchesCat && matchesQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = filtered.length + ` von ` + BIBLIOGRAPHY.length + ` Quellen angezeigt`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color: var(--on-surface-variant); padding: var(--space-lg);">Keine Quelle entspricht dem aktuellen Suchfilter. Bitte Suchbegriff oder Kategorie zurücksetzen.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(row) {
+        return `<tr>` +
+          `<td class="num-col">${row.date}</td>` +
+          `<td><strong>${row.author}</strong></td>` +
+          `<td><div>${row.title}</div><div style="font-size: 0.84rem; color: var(--on-surface-variant); margin-top: 2px;">${row.medium}</div></td>` +
+          `<td><span class="tag-stamp">${row.categoryLabel}</span></td>` +
+          `</tr>`;
+      }).join(``);
+    }
+
+    // Initialize page
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderTimelineList();
+      initOrUpdateChart(currentChartMode);
+      filterBibliography();
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
